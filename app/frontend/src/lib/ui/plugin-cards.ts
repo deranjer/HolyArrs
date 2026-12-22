@@ -25,6 +25,9 @@ export interface PluginPageEntry {
 	title: string;
 	/** The kinds of title whose menu also offers this page. */
 	on_titles?: TitleKind[];
+	/** A count for the page's sidebar link, and what a screen reader says for it. */
+	badge?: number;
+	badge_label?: string;
 	/** Who besides the owner may open it (told to the owner only). */
 	for?: 'admins' | 'everyone';
 	kids?: boolean;

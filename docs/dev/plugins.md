@@ -516,6 +516,7 @@ The owner can put a page in the sidebar with its **In the sidebar** switch, in t
 {"id": "guide", "title": "Guide", "file": "guide.html", "sidebar": {"section": "live-tv", "heading": "Live TV", "section_weight": 3}}
 ```
 
+- Set `badge` (up to 9999) on a page to show a count on its link, and `badge_label` for what a screen reader says, such as `"3 files to fix"`. Send the list again when the number changes; the sidebar reads it about once a minute. `0` or no `badge` shows none. An older HolyArrs refuses a list with these fields (400), so send it again without them.
 - `section` is one of HolyArrs' own (`top`, `library`, `yours`, `activity`, `system`) or a new one of yours. A new one needs a `heading` of at most 40 characters.
 - Lower weights come first, from 0 to 1000. HolyArrs' sections and links weigh their place in the sidebar, counted from 0: in the `activity` section, Downloads is 0 and History is 1. At the same weight HolyArrs' own comes first.
 - Without a `weight` the page goes last in its section; without a `section_weight` a new section goes last. Without `sidebar` the page goes under **Plugin pages**.
