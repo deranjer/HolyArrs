@@ -146,7 +146,7 @@ function withPins(own: NavSection[], ok: (i: NavItem) => boolean, pages: PluginP
 		const home = asked && (has(asked) ? asked : (own.find(has) ?? asked));
 		const placed = out.find((o) => o.section === home);
 		const href = `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`;
-		const item: NavItem = { href, label: p.title, icon: 'plug', need: null };
+		const item: NavItem = { href, label: p.title, icon: 'plug', need: null, ...(p.badge ? { badge: p.badge, badgeLabel: p.badge_label || String(p.badge) } : {}) };
 		if (placed) {
 			// After a row that is gone (its part is off), the page goes last in the section.
 			const at = placed.section.items.findIndex((i) => i.href === p.place?.after);

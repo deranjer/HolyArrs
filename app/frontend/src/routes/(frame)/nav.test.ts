@@ -172,6 +172,12 @@ describe('pinned plugin pages (#2147)', () => {
 	it('puts a page with no suggestion under one plugin heading', () => {
 		expect(at({ ...owner, pages: [page('b'), page('a')] }, 'plugin-')).toEqual(['+a', '+b']);
 	});
+	it("shows the plugin's count on its row, and none at zero", () => {
+		const item = (extra: { badge?: number; badge_label?: string }) => buildNav({ ...owner, pages: [{ ...page('p'), ...extra }] }).flatMap((s) => s.items).find((i) => i.href === '/add-ons/live/p');
+		expect(item({ badge: 3, badge_label: '3 to fix' })).toMatchObject({ badge: 3, badgeLabel: '3 to fix' });
+		expect(item({ badge: 3 })?.badgeLabel).toBe('3');
+		expect(item({ badge: 0 })?.badge).toBeUndefined();
+	});
 	it('lists nothing unpinned and leaves no empty heading', () => {
 		expect(buildNav({ ...owner, pages: [page('a', { section: 'tv', heading: 'Live TV' }, false)] })).toEqual(buildNav(owner));
 	});

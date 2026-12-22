@@ -53,6 +53,10 @@ type Page struct {
 	OnTitles []string `json:"on_titles,omitempty"`
 	// Sidebar is where the plugin suggests the page sits if the owner pins it.
 	Sidebar *PageSidebar `json:"sidebar,omitempty"`
+	// Badge is a count on the page's sidebar link, 0 for none. BadgeLabel is
+	// what a screen reader says for it.
+	Badge      int    `json:"badge,omitempty"`
+	BadgeLabel string `json:"badge_label,omitempty"`
 }
 
 // PageSidebar is a plugin's suggested place for a pinned page. Section is one
@@ -254,6 +258,12 @@ func CheckPages(b []byte) ([]Page, error) {
 		}
 		if err := checkSidebar(p.Sidebar); err != nil {
 			return nil, fmt.Errorf("page %s: %w", p.ID, err)
+		}
+		if p.Badge < 0 || p.Badge > 9999 {
+			return nil, fmt.Errorf("page %s: badge goes from 0 to 9999", p.ID)
+		}
+		if err := plainText(p.BadgeLabel, false); err != nil {
+			return nil, fmt.Errorf("page %s: badge_label: %w", p.ID, err)
 		}
 		for i, k := range p.OnTitles {
 			if k != "movie" && k != "show" || slices.Contains(p.OnTitles[:i], k) {
