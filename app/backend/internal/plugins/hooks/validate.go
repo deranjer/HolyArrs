@@ -53,6 +53,9 @@ type Page struct {
 	OnTitles []string `json:"on_titles,omitempty"`
 	// Sidebar is where the plugin suggests the page sits if the owner pins it.
 	Sidebar *PageSidebar `json:"sidebar,omitempty"`
+	// OnDownloads also puts the page in the menu of a download waiting for a
+	// decision, with Title as the label.
+	OnDownloads bool `json:"on_downloads,omitempty"`
 }
 
 // PageSidebar is a plugin's suggested place for a pinned page. Section is one

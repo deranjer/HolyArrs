@@ -18,12 +18,17 @@
 	import { type Decision, type DecisionCopy } from '../core/types.ts';
 	import { session } from '../core/session.svelte.ts';
 	import { plainReason } from '../core/plain.ts';
+	import { downloadActions, pluginPages, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
 
 	// `compact` hides the title, which the Download details header already shows.
 	// `onsearch` hears a slot's new search before its decision leaves the list, so its details can stay open meanwhile.
 	let { items, ondone, onsearch, compact = false }: { items: Decision[]; ondone?: () => void; onsearch?: (slotID: number) => void; compact?: boolean } = $props();
 	const groups = $derived(groupDecisions(items));
 	const admin = $derived(session.can('settings'));
+	// Plugin pages that asked to sit in this menu.
+	let actionPages = $state<PluginPageEntry[]>([]);
+	void pluginPages().then((p) => (actionPages = p));
+	const pluginItems = (d: Decision): MenuItem[] => (d.download_id ? downloadActions(actionPages, d.download_id).map((a) => ({ label: a.label, sub: a.plugin, icon: 'plug', href: to(a.path) })) : []);
 	// What is on disk beside what arrived, each as one line of facts.
 	const sides = (d: Decision) => [['downloads.dp.onDisk', d.copy], ['downloads.dp.incoming', d.incoming]] as const;
 	const facts = (x: DecisionCopy) =>
@@ -163,6 +168,7 @@
 		if (!manyWords(d.kind) && fix !== 'version') out.push({ label: versionLabel(d), href: to(`/library/${d.title_id}?tab=library#h-versions`) });
 		if (d.release_id) out.push({ label: t('downloads.dp.addTurnedDown'), onselect: () => act(d, 'turn_down', false, key) });
 		out.push({ label: t('downloads.dp.stopLooking'), destructive: true, onselect: () => act(d, 'stop', false, key) });
+		out.push(...pluginItems(d));
 		out.push({ kind: 'separator' }, { label: t('downloads.dp.openTitle'), href: to(`/library/${d.title_id}`) });
 		return out;
 	}
@@ -173,6 +179,7 @@
 			...(again ? [{ label: t('downloads.dp.searchThese', { many: w?.many ?? '' }), onselect: () => act(d, 'search', true, key) }] : []),
 			...(d.release_id ? [{ label: t('downloads.dp.addPackTurnedDown', { kind: w?.pack === w?.pack && d.kind === 'artist' ? t('downloads.dp.albumWord') : t('downloads.dp.pack') }), onselect: () => act(d, 'turn_down', true, key) }] : []),
 			{ label: t('downloads.dp.stopThese', { many: w?.many ?? '' }), destructive: true, onselect: () => act(d, 'stop', true, key) },
+			...pluginItems(d),
 			{ kind: 'separator' },
 			{ label: t('downloads.dp.openTitle'), href: to(`/library/${d.title_id}`) }
 		];

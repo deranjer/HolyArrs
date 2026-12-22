@@ -1596,6 +1596,7 @@ old_paths
 on
 on_delete
 on_disk
+on_downloads
 on_import
 on_rename
 on_titles
