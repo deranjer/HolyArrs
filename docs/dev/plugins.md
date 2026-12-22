@@ -502,6 +502,7 @@ You declare your pages with `PUT /api/v1/plugin-hooks/pages` on every start:
 
 Add `on_titles` (`movie`, `show`, or both) and the page is also offered in the More menu of those titles in the library. The entry reads as the page's `title` with your plugin's name under it (its id if the manifest has no name). Choosing it opens the page with the title in its address, such as `pick.html?theme=dark&title_id=123&kind=movie`.
 
+- To word the entry differently from the page's sidebar link, add `menu_title`, such as `"title": "Tracks", "menu_title": "Fix tracks"`. An older HolyArrs refuses a list with it (400), so send the list again without it.
 - Only people who may open the page see the entry: the owner, plus whoever the owner chose for that page.
 - The same page can still be opened without a title, so handle a missing `title_id`.
 - Treat `title_id` as a hint from the address bar: your calls are still held to your permissions.

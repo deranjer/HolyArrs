@@ -25,6 +25,8 @@ export interface PluginPageEntry {
 	title: string;
 	/** The kinds of title whose menu also offers this page. */
 	on_titles?: TitleKind[];
+	/** The label in title menus, when it differs from the title. */
+	menu_title?: string;
 	/** Who besides the owner may open it (told to the owner only). */
 	for?: 'admins' | 'everyone';
 	kids?: boolean;
@@ -55,7 +57,7 @@ export function mainPage(pages: PluginPageEntry[], plugin: string): PluginPageEn
 export function titleActions(pages: PluginPageEntry[], kind: TitleKind, titleId: number): { plugin: string; label: string; path: string }[] {
 	return pages
 		.filter((p) => p.on_titles?.includes(kind))
-		.map((p) => ({ plugin: p.plugin_name || p.plugin, label: p.title, path: `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}?title_id=${titleId}&kind=${kind}` }));
+		.map((p) => ({ plugin: p.plugin_name || p.plugin, label: p.menu_title || p.title, path: `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}?title_id=${titleId}&kind=${kind}` }));
 }
 
 // A title menu with the plugins' actions under it, each named with the plugin it comes from.

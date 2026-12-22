@@ -19,3 +19,10 @@ describe('plugin actions on a title', () => {
 		}
 	});
 });
+
+describe('menu wording', () => {
+	it('uses menu_title in a title menu when the page has one', () => {
+		const worded = [{ plugin: 'fix', id: 'tracks', title: 'Tracks', menu_title: 'Fix tracks', on_titles: ['movie' as const] }];
+		expect(titleActions(worded, 'movie', 3).map((a) => a.label)).toEqual(['Fix tracks']);
+	});
+});
