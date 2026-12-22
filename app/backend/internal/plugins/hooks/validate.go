@@ -51,6 +51,9 @@ type Page struct {
 	// OnTitles also puts the page in the menu of titles of these kinds
 	// ("movie", "show"), with Title as the label.
 	OnTitles []string `json:"on_titles,omitempty"`
+	// MenuTitle is the label in the title and download menus, when it should
+	// differ from Title.
+	MenuTitle string `json:"menu_title,omitempty"`
 	// Sidebar is where the plugin suggests the page sits if the owner pins it.
 	Sidebar *PageSidebar `json:"sidebar,omitempty"`
 	// OnDownloads also puts the page in the menu of a download waiting for a
@@ -257,6 +260,9 @@ func CheckPages(b []byte) ([]Page, error) {
 		}
 		if err := checkSidebar(p.Sidebar); err != nil {
 			return nil, fmt.Errorf("page %s: %w", p.ID, err)
+		}
+		if err := plainText(p.MenuTitle, false); err != nil {
+			return nil, fmt.Errorf("page %s: menu_title: %w", p.ID, err)
 		}
 		for i, k := range p.OnTitles {
 			if k != "movie" && k != "show" || slices.Contains(p.OnTitles[:i], k) {

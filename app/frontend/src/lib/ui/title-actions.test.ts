@@ -30,3 +30,14 @@ describe('plugin actions on a download', () => {
 		for (const q of ['download_id=0', 'download_id=1%26x']) expect(withTitle('/f/fix.html', new URLSearchParams(q))).toBe('/f/fix.html');
 	});
 });
+
+describe('menu wording', () => {
+	it('uses menu_title on a download too', () => {
+		const worded = [{ plugin: 'fix', id: 'tracks', title: 'Tracks', menu_title: 'Fix tracks', on_downloads: true }];
+		expect(downloadActions(worded, 7).map((a) => a.label)).toEqual(['Fix tracks']);
+	});
+	it('uses menu_title in a title menu when the page has one', () => {
+		const worded = [{ plugin: 'fix', id: 'tracks', title: 'Tracks', menu_title: 'Fix tracks', on_titles: ['movie' as const] }];
+		expect(titleActions(worded, 'movie', 3).map((a) => a.label)).toEqual(['Fix tracks']);
+	});
+});

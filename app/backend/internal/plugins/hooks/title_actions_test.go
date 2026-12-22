@@ -35,3 +35,13 @@ func TestCheckPagesOnDownloads(t *testing.T) {
 		t.Error("took a word for on_downloads")
 	}
 }
+
+// The menu wording is plain text, like the title.
+func TestCheckPagesMenuTitle(t *testing.T) {
+	for in, ok := range map[string]bool{`"Check this title"`: true, `""`: true, `"<b>"`: false, `3`: false} {
+		_, err := CheckPages([]byte(`[{"id":"p","title":"P","file":"p.html","on_titles":["movie"],"menu_title":` + in + `}]`))
+		if (err == nil) != ok {
+			t.Errorf("%s: %v", in, err)
+		}
+	}
+}
