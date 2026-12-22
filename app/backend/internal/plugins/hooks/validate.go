@@ -51,10 +51,14 @@ type Page struct {
 	// OnTitles also puts the page in the menu of titles of these kinds
 	// ("movie", "show"), with Title as the label.
 	OnTitles []string `json:"on_titles,omitempty"`
-	// MenuTitle is the label in those menus, when it should differ from Title.
+	// MenuTitle is the label in the title and download menus, when it should
+	// differ from Title.
 	MenuTitle string `json:"menu_title,omitempty"`
 	// Sidebar is where the plugin suggests the page sits if the owner pins it.
 	Sidebar *PageSidebar `json:"sidebar,omitempty"`
+	// OnDownloads also puts the page in the menu of a download waiting for a
+	// decision, with Title as the label.
+	OnDownloads bool `json:"on_downloads,omitempty"`
 }
 
 // PageSidebar is a plugin's suggested place for a pinned page. Section is one

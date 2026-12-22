@@ -25,7 +25,9 @@ export interface PluginPageEntry {
 	title: string;
 	/** The kinds of title whose menu also offers this page. */
 	on_titles?: TitleKind[];
-	/** The label in title menus, when it differs from the title. */
+	/** Also offered on a download that needs a decision. */
+	on_downloads?: boolean;
+	/** The label in title and download menus, when it differs from the title. */
 	menu_title?: string;
 	/** Who besides the owner may open it (told to the owner only). */
 	for?: 'admins' | 'everyone';
@@ -66,8 +68,17 @@ export function withPluginActions(items: MenuItem[], pages: PluginPageEntry[], k
 	return added.length ? [...items, ...(items.length ? [{ kind: 'separator' as const }] : []), ...added] : items;
 }
 
-// The page file's address with the title it was opened for. Anything but a plain id and kind is dropped.
+// The pages offered on one download that needs a decision.
+export function downloadActions(pages: PluginPageEntry[], downloadId: number): { plugin: string; label: string; path: string }[] {
+	return pages
+		.filter((p) => p.on_downloads)
+		.map((p) => ({ plugin: p.plugin_name || p.plugin, label: p.menu_title || p.title, path: `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}?download_id=${downloadId}` }));
+}
+
+// The page file's address with the title or download it was opened for. Anything but a plain id and kind is dropped.
 export function withTitle(src: string, query: Pick<URLSearchParams, 'get'>): string {
+	const download = query.get('download_id') ?? '';
+	if (/^[1-9]\d{0,14}$/.test(download)) return `${src}${src.includes('?') ? '&' : '?'}download_id=${download}`;
 	const id = query.get('title_id') ?? '';
 	const kind = query.get('kind') ?? '';
 	if (!/^[1-9]\d{0,14}$/.test(id) || (kind !== 'movie' && kind !== 'show')) return src;

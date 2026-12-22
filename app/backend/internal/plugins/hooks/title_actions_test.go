@@ -25,6 +25,17 @@ func TestPageOnTitles(t *testing.T) {
 	}
 }
 
+// A page may also ask for the menu of a download that needs a decision.
+func TestCheckPagesOnDownloads(t *testing.T) {
+	ps, err := CheckPages([]byte(`[{"id":"p","title":"P","file":"p.html","on_downloads":true}]`))
+	if err != nil || !ps[0].OnDownloads {
+		t.Fatalf("%v %+v", err, ps)
+	}
+	if _, err := CheckPages([]byte(`[{"id":"p","title":"P","file":"p.html","on_downloads":"yes"}]`)); err == nil {
+		t.Error("took a word for on_downloads")
+	}
+}
+
 // The menu wording is plain text, like the title.
 func TestCheckPagesMenuTitle(t *testing.T) {
 	for in, ok := range map[string]bool{`"Check this title"`: true, `""`: true, `"<b>"`: false, `3`: false} {
