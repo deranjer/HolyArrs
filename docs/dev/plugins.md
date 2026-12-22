@@ -507,6 +507,14 @@ Add `on_titles` (`movie`, `show`, or both) and the page is also offered in the M
 - Treat `title_id` as a hint from the address bar: your calls are still held to your permissions.
 - HolyArrs before 1.4.0 refuses a list with `on_titles` (400). If you support it, send the list again without it.
 
+### An action on a download
+
+Set `on_downloads` to `true` and the page is also offered in the More menu of a download that needs a decision. The entry reads as the page's `title` with your plugin's name under it. Choosing it opens the page with the download in its address, such as `fix.html?theme=dark&download_id=123`.
+
+- Only people who may open the page see the entry.
+- Treat `download_id` as a hint from the address bar, and read the download with your own `downloads.read` permission.
+- An older HolyArrs refuses a list with `on_downloads` (400). If you support it, send the list again without it.
+
 ### A place in the sidebar
 
 The owner can put a page in the sidebar with its **In the sidebar** switch, in the plugin's details. No page is there until they do. A plugin can suggest where it goes, and the owner can move it:
